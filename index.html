@@ -3,38 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Underwater Effect with Three.js</title>
+    <title>Complex Layout Test</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- This div will hold our Three.js canvas -->
+    <!-- The canvas container remains the same -->
     <div id="canvas-container"></div>
 
-    <!-- This is the actual content of your website -->
+    <!-- The main content container now holds a more complex structure -->
     <div id="website-content">
+	<div class="content-wrapper">
         <nav>
-            <a href="#">AQ</a>
+            <a href="#home">AQ</a>
             <ul>
-                <li><a href="#">Work</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-        <main>
-            <div class="hero">
-                <h1>WEBSITE</h1>
-                <h2>SOCIAL</h2>
+
+        <main class="page-grid">
+            <!-- Left Column -->
+            <div class="col-left">
+                <div class="hero">
+                    <h1>WEBSITE</h1>
+                    <h2>SOCIAL</h2>
+                </div>
+                <p>This is a more complex layout test. The core principle remains: capture this entire container and apply a WebGL effect, while keeping the original links and buttons interactive but invisible.</p>
+                
+                <!-- A new interactive element -->
+                <button id="test-button">Click Me!</button>
             </div>
-		<img src="../img/background-image.jpg" alt="A person sitting in a chair">
-            <p>This is a demonstration of an underwater distortion effect.</p>
+
+            <!-- Right Column -->
+            <div class="col-right">
+                <img src="../img/background-image.jpg" alt="A person sitting in a chair" class="main-image">
+                
+                <!-- A list to add more content -->
+                <ul class="features-list">
+                    <li>Handles complex layouts.</li>
+                    <li>Keeps all links functional.</li>
+                    <li>Buttons remain clickable.</li>
+                    <li>Waits for all images to load.</li>
+                </ul>
+            </div>
         </main>
     </div>
+    </div>
 
-    <!-- Libraries -->
+    <!-- Libraries (no changes) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-    <!-- Our main script -->
+    <!-- Our main script (no changes needed inside, but we add a script for the button) -->
     <script type="module" src="js/main.js"></script>
+    <script>
+        // Simple script to prove the button is clickable
+        document.getElementById('test-button').onclick = function() {
+            alert('The button click works!');
+        };
+    </script>
 </body>
 </html>

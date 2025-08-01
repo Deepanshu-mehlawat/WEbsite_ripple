@@ -1,99 +1,52 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* --- Core Setup --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Helvetica Neue', sans-serif; color: white; background-color: #111; overflow: hidden; }
+#canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
 
-body {
-    font-family: 'Helvetica Neue', sans-serif;
-    color: white; /* Default text color is white */
-    background-color: #111;
-    overflow: hidden;
-}
-
-#canvas-container {
+/* ===================================================================== */
+/* === THIS IS THE FINAL FIX FOR ALIGNMENT === */
+/* ===================================================================== */
+#website-content {
+    /* Make this layer behave EXACTLY like the canvas layer */
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
-}
-
-#website-content {
-    position: relative;
     z-index: 2;
-    padding: 40px;
+
+    /* Use Flexbox to perfectly center its content */
+    display: flex;
+    justify-content: center;
+    align-items: center;
     
-    /* We will make this non-clickable after the effect is applied */
-    /* This rule prevents clicks on the transparent container */
+    /* Make the container itself non-clickable */
     pointer-events: none;
 }
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 1.2rem;
-    font-weight: bold;
+.content-wrapper {
+    padding: 40px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    /* Re-enable clicks specifically for links */
-    pointer-events: auto;
-}
+/* --- Original Element Styles --- */
+nav { display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; font-weight: bold; margin-bottom: 40px; }
+nav a { color: white; text-decoration: none; pointer-events: auto; }
+nav ul { list-style: none; display: flex; gap: 30px; }
+.hero { text-align: left; margin-top: 0; }
+.hero h1 { font-size: 8rem; font-weight: normal; letter-spacing: 0.1em; }
+.hero h2 { font-size: 4rem; font-weight: lighter; opacity: 0.8; }
+.page-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.col-left p { margin-top: 20px; font-size: 1.1rem; line-height: 1.6; max-width: 450px; }
+#test-button { background-color: #eee; color: #111; border: none; padding: 15px 30px; font-size: 1rem; font-weight: bold; margin-top: 30px; cursor: pointer; pointer-events: auto; border-radius: 5px; transition: background-color 0.2s; }
+.main-image { width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.features-list { margin-top: 30px; padding-left: 20px; font-size: 1.1rem; line-height: 1.8; }
 
-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 30px;
-}
-
-.hero {
-    text-align: center;
-    margin-top: 20vh;
-}
-
-.hero h1 {
-    font-size: 10rem;
-    font-weight: normal;
-    letter-spacing: 0.1em;
-}
-
-.hero h2 {
-    font-size: 5rem;
-    font-weight: lighter;
-    opacity: 0.8;
-}
-
-main > p {
-    text-align: center;
-    margin-top: 20vh;
-    font-size: 1.2rem;
-}
-
-main img {
-    display: block;
-    width: 60%;
-    max-width: 500px;
-    margin: 60px auto;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-}
-
-/* =============================================================== */
-/* === THIS IS THE NEW HELPER CLASS FOR HIDING THE CONTENT === */
-/* =============================================================== */
-.content-is-hidden {
-    /* Make all text and backgrounds transparent */
-    color: transparent !important;
-    background-color: transparent !important;
-}
-
-.content-is-hidden img,
-.content-is-hidden .hero h2 {
-    /* Make the image and semi-transparent text fully transparent */
-    opacity: 0 !important;
-}
+/* --- High-Specificity Hiding Rules (Unchanged) --- */
+#website-content.content-is-hidden { color: transparent !important; background-color: transparent !important; }
+#website-content.content-is-hidden .hero,
+#website-content.content-is-hidden p,
+#website-content.content-is-hidden li,
+#website-content.content-is-hidden nav a { color: transparent !important; }
+#website-content.content-is-hidden #test-button { color: transparent !important; background-color: transparent !important; border-color: transparent !important; }
+#website-content.content-is-hidden img,
+#website-content.content-is-hidden .hero h2 { opacity: 0 !important; }

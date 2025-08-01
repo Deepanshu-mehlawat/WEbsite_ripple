@@ -43,8 +43,8 @@ void main() {
 
     // Create a gentle mouse ripple
     float mouseDist = distance(vUv, uMouse); // Use original vUv for mouse distance
-    float rippleFalloff = smoothstep(0.2, 0.0, mouseDist);
-    float rippleStrength = 0.04;
+    float rippleFalloff = smoothstep(0.1, 0.0, mouseDist);
+    float rippleStrength = 0.01;
     vec2 directionToMouse = normalize(vUv - uMouse);
     vec2 mouseDistortion = directionToMouse * rippleFalloff * rippleStrength;
 
